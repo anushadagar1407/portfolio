@@ -168,6 +168,31 @@ const projects = [
     stack: 'React · API integration · Playwright · Allure · CI/CD',
     accent: 'sky',
   },
+  {
+    id: 'oneclick',
+    number: '05',
+    type: 'Data engineering',
+    org: 'Oracle Data and AI Evening',
+    year: '2026',
+    title: 'I turned a live sharding demo into a simulator you can run.',
+    summary: 'An interactive simulator that replays a PlanetScale and Vitess sharding session from the Oracle Data and AI Evening in Vancouver, 10 Dec 2026. A live shop runs on one MySQL shard, then splits into 2 and 4 shards, with schema migrations, failover, and a data mover.',
+    outcome: '8 labs',
+    outcomeLabel: 'hands-on labs',
+    metricNote: 'The simulator opens on the live demo screen: 1,060,283 rows, 34 orders a second, about 97 ms p95, 0 errors, on one shard.',
+    details: ['Live orders dashboard with shard splits from 1 to 2 to 4 shards', 'Schema change that times out by hand, then succeeds as a managed migration', '8 labs from sharding experiments to graded incident drills'],
+    responsibilities: ['I built the simulator from my photos and notes from the 10 Dec 2026 Oracle evening', 'I replayed the PlanetScale and Vitess session as a Year 2 to Year 6 story, from a connection pooler to a control plane', 'I added 8 labs so the ideas can be run and measured, not just read'],
+    role: 'Personal project · educational simulation',
+    period: 'Dec 2026',
+    evidence: ['Built: live shop traffic routed by hashing shop_id, a vtgate topology, and the vschema shard map as one file', 'Method: sharding experiments with hash vs range, a vtgate query planner, a 24-month capacity forecast, and failure and consistency pricing', 'Access: live simulator, open in a new tab; includes a downloadable case-study report'],
+    architecture: ['Shop traffic', 'vtgate + shard map', 'Shards', 'Labs + case-study report'],
+    architectureNote: 'Educational simulation, not a real Vitess cluster.',
+    stack: 'MySQL 9.7 · Vitess · PlanetScale · JavaScript',
+    accent: 'lime',
+    liveUrl: 'https://muse.ai/s/oneclick-sharding-simulator-xvxn78xxxnxlxpxrcxh/4btRkLl10dWpMnYBIoHp_pRpbl6pmpJvvvMb2t-tx8I',
+    proofLinks: [
+      { href: 'https://muse.ai/s/oneclick-sharding-simulator-xvxn78xxxnxlxpxrcxh/4btRkLl10dWpMnYBIoHp_pRpbl6pmpJvvvMb2t-tx8I', label: 'Open the live simulator' },
+    ],
+  },
 ]
 
 const experience = [
@@ -467,6 +492,12 @@ function ProjectDetail({ project, onClose }) {
         <div className="detail-responsibilities"><span>MY CONTRIBUTION</span><ol>{project.responsibilities.map((item) => <li key={item}>{item}</li>)}</ol></div>
         <div className="detail-evidence"><span>MY EVIDENCE &amp; METHOD</span><ul>{project.evidence.map((item) => <li key={item}>{item}</li>)}</ul></div>
         <ArchitectureFlow project={project} />
+        {project.liveUrl && (
+          <div className="project-links">
+            <a className="project-proof-link" href={project.liveUrl} target="_blank" rel="noreferrer">Open the live simulator <ArrowUpRight size={15} /></a>
+            <span className="project-link-note">Educational simulation, not a real Vitess cluster.</span>
+          </div>
+        )}
         {project.openSource && (
           <div className="project-links">
             <a className="project-proof-link" href={project.repoUrl} target="_blank" rel="noreferrer">View project code <ArrowUpRight size={15} /></a>
@@ -489,7 +520,7 @@ function WorkSection() {
       <div className="section-intro">
         <span className="section-index">01 / SELECTED WORK</span>
         <h2>What I have built.</h2>
-        <p>Four systems. Different constraints, measurable results. Open a card for the contribution, evidence, and architecture.</p>
+        <p>Five systems. Different constraints, measurable results. Open a card for the contribution, evidence, and architecture.</p>
       </div>
       <div className="work-cards">
         {projects.map((project) => (
